@@ -9,11 +9,24 @@ function AvaliaCandidatura(candidaturas, statusdesejado )
     return candidaturas_aprovadas    
 }
 
-const candidaturas = [{Empresa: "A", Vaga: "analista", Status: "Entrevista"},
+function AdicionarCandidaturas(candidaturas, candidatura) 
+{
+    candidaturas.push(candidatura);
+}
+
+function ListarCandidaturas(candidaturas) 
+{
+    for (let candidatura of candidaturas) 
+        {
+            console.log(`${candidatura.Empresa} - ${candidatura.Vaga} - ${candidatura.Status}`)
+        }
+}
+let candidaturas = [{Empresa: "A", Vaga: "analista", Status: "Entrevista"},
     {Empresa: "B", Vaga: "Consultor", Status: "Rejeitado"}, {Empresa: "C", Vaga: "Dev", Status: "Aprovado"},
     {Empresa: "C", Vaga: "Dev junior", Status:"Rejeitado"},{Empresa: "D", Vaga: "POO", Status: "Rejeitado"},
     {Empresa: "E", Vaga: "Scrum", Status: "Rejeitado"}]
 
-Resultado = AvaliaCandidatura(candidaturas,"Rejeitado");
-console.log(Resultado);
-console.log(Resultado.length);
+let candidatura = {Empresa: "F", Vaga: "Dono", Status: "Rejeitado"};
+AdicionarCandidaturas(candidaturas, candidatura);
+
+ListarCandidaturas(candidaturas)
