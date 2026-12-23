@@ -1,3 +1,4 @@
+const fs = require('fs')
 function AvaliaCandidatura(candidaturas, statusdesejado ) 
 {
     let candidaturas_aprovadas = []
@@ -23,4 +24,25 @@ function ListarCandidaturas(candidaturas)
         }
 }
 
-module.exports = {AdicionarCandidaturas, AvaliaCandidatura, ListarCandidaturas};
+function CarregarCandidaturas() 
+{
+    if(fs.existsSync('Candidaturas.json'))
+    {
+       const texto = fs.readFileSync('Candidaturas.json', 'utf-8');
+        return  JSON.parse(texto)
+    }
+    else 
+        {
+            let candidaturas = []
+            return candidaturas
+        }
+}
+
+function SalvarCandidaturas(Candidaturas) 
+{
+let texto = JSON.stringify(Candidaturas, null, 2);
+fs.writeFileSync('Candidaturas.json', texto);
+
+}
+
+module.exports = {AdicionarCandidaturas, AvaliaCandidatura, ListarCandidaturas, SalvarCandidaturas, CarregarCandidaturas};
