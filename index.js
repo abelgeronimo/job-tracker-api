@@ -1,19 +1,16 @@
-const {AdicionarCandidaturas, AvaliaCandidatura, ListarCandidaturas} = require('./Candidaturas')
+const {AdicionarCandidaturas, AvaliaCandidatura, ListarCandidaturas, SalvarCandidaturas, CarregarCandidaturas} = require('./Candidaturas')
 
-let cand1 = {Empresa: "A", Vaga: "A", Status: "Rejeitado"}
-let cand2 = {Empresa: "B", Vaga: "B", Status: "Rejeitado"}
-let cand3 = {Empresa: "C", Vaga: "C", Status: "Rejeitado"}
-let cand4 = {Empresa: "D", Vaga: "D", Status: "Aprovado"}
+let Candidaturas = CarregarCandidaturas()
 
-let Candidaturas = []
-AdicionarCandidaturas(Candidaturas, cand1);
-AdicionarCandidaturas(Candidaturas, cand2);
-AdicionarCandidaturas(Candidaturas, cand3);
-AdicionarCandidaturas(Candidaturas, cand4);
+let candidatura = {Empresa: "G", Vaga: "G", Status: "Rejeitado"}
+
+AdicionarCandidaturas(Candidaturas,candidatura)
 
 ListarCandidaturas(Candidaturas)
 
 AvaliaCandidatura(Candidaturas, "Rejeitado")
+
+SalvarCandidaturas(Candidaturas);
 
 
 

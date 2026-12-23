@@ -1,0 +1,27 @@
+[
+  {
+    "Empresa": "A",
+    "Vaga": "A",
+    "Status": "Rejeitado"
+  },
+  {
+    "Empresa": "B",
+    "Vaga": "B",
+    "Status": "Rejeitado"
+  },
+  {
+    "Empresa": "C",
+    "Vaga": "C",
+    "Status": "Rejeitado"
+  },
+  {
+    "Empresa": "D",
+    "Vaga": "D",
+    "Status": "Aprovado"
+  },
+  {
+    "Empresa": "G",
+    "Vaga": "G",
+    "Status": "Rejeitado"
+  }
+]
