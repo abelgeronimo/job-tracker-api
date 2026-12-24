@@ -1,16 +1,44 @@
 const {AdicionarCandidaturas, AvaliaCandidatura, ListarCandidaturas, SalvarCandidaturas, CarregarCandidaturas} = require('./Candidaturas')
 
 let Candidaturas = CarregarCandidaturas()
+const comando = process.argv[2];
 
-let candidatura = {Empresa: "G", Vaga: "G", Status: "Rejeitado"}
+switch (comando) {
+  case "list":
+    ListarCandidaturas(Candidaturas);
+    break;
 
-AdicionarCandidaturas(Candidaturas,candidatura)
+  case "add": {
+    const empresa = process.argv[3];
+    const vaga = process.argv[4];
+    const status = process.argv[5];
 
-ListarCandidaturas(Candidaturas)
+    if (!empresa || !vaga || !status) {
+      console.log('Para adicionar uma candidatura use: node index.js add "Empresa" "Vaga" "Status"');
+    } else {
+      AdicionarCandidaturas(Candidaturas, {
+        Empresa: empresa,
+        Vaga: vaga,
+        Status: status
+      });
+      SalvarCandidaturas(Candidaturas);
+      console.log(`Adicionado: Empresa ${empresa} - Vaga ${vaga} - Status ${status}`);
+    }
+    break;
+  }
 
-AvaliaCandidatura(Candidaturas, "Rejeitado")
+  case "filter": {
+    const statusbusca = process.argv[3];
 
-SalvarCandidaturas(Candidaturas);
+    if (!statusbusca) {
+      console.log('Modo de uso: node index.js filter Rejeitado (ou Entrevista, Aceito)');
+    } else {
+      AvaliaCandidatura(Candidaturas, statusbusca);
+    }
+    break;
+  }
 
-
-
+  default:
+    console.log("Comandos disponiveis: list, add, filter");
+    break;
+}
