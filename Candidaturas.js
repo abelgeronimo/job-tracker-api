@@ -26,17 +26,20 @@ function ListarCandidaturas(candidaturas)
 
 function CarregarCandidaturas() 
 {
-    if(fs.existsSync('Candidaturas.json'))
+    let candidaturas = []
+    try { if(fs.existsSync('Candidaturas.json'))
     {
        const texto = fs.readFileSync('Candidaturas.json', 'utf-8');
         return  JSON.parse(texto)
     }
     else 
         {
-            let candidaturas = []
             return candidaturas
         }
 }
+catch (error) {console.error(`Erro ${error.message} ao carregar o arquivo de candidaturas`)
+return candidaturas}
+}  
 
 function SalvarCandidaturas(Candidaturas) 
 {
