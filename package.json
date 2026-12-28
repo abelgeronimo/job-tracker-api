@@ -1,13 +1,24 @@
 {
   "name": "job-tracker-api",
   "version": "1.0.0",
-  "description": "",
+  "description": "Esse projeto usa uma função que recebe como parametro um array de objetos e o status desejado e  devolve os objetos que os status são iguais ao status desejado",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "node Testes.js"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "type": "commonjs"
+  "type": "commonjs",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/abelgeronimo/job-tracker-api.git"
+  },
+  "bugs": {
+    "url": "https://github.com/abelgeronimo/job-tracker-api/issues"
+  },
+  "homepage": "https://github.com/abelgeronimo/job-tracker-api#readme",
+  "dependencies": {
+    "express": "^5.3.0"
+  }
 }

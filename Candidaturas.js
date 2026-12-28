@@ -7,7 +7,6 @@ function AvaliaCandidatura(candidaturas, statusdesejado )
             if (candidatura.Status === statusdesejado) 
                 {candidaturas_aprovadas.push(candidatura) }
         }
-    ListarCandidaturas(candidaturas_aprovadas)
     return candidaturas_aprovadas;
 
 }
@@ -34,9 +33,17 @@ async function CarregarCandidaturas()
         return  JSON.parse(texto)
    
 }
-catch (error) {console.error(`Erro ${error.message} ao carregar o arquivo de candidaturas`)
-return candidaturas}
+catch (error) 
+{
+if (error.code === 'ENOENT') {return candidaturas}
+
+else 
+    {
+        console.error(`Erro ${error.message} ao carregar o arquivo de candidaturas`)
+        throw error
+    }
 }  
+}
 
 async function SalvarCandidaturas(Candidaturas) 
 {

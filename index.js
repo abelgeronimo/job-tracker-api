@@ -36,7 +36,8 @@ switch (comando) {
     if (!statusbusca) {
       console.log('Modo de uso: node index.js filter Rejeitado (ou Entrevista, Aceito)');
     } else {
-      AvaliaCandidatura(Candidaturas, statusbusca);
+      let resultado_busca = AvaliaCandidatura(Candidaturas, statusbusca);
+      ListarCandidaturas(resultado_busca)
     }
     break;
   }
