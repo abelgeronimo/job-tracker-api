@@ -8,6 +8,7 @@ function AvaliaCandidatura(candidaturas, statusdesejado )
                 {candidaturas_aprovadas.push(candidatura) }
         }
     ListarCandidaturas(candidaturas_aprovadas)
+    return candidaturas_aprovadas;
 
 }
 
