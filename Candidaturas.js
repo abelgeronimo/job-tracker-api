@@ -1,4 +1,4 @@
-const fs = require('fs')
+const fs = require('fs/promises');
 function AvaliaCandidatura(candidaturas, statusdesejado ) 
 {
     let candidaturas_aprovadas = []
@@ -24,27 +24,23 @@ function ListarCandidaturas(candidaturas)
         }
 }
 
-function CarregarCandidaturas() 
+async function CarregarCandidaturas() 
 {
     let candidaturas = []
-    try { if(fs.existsSync('Candidaturas.json'))
-    {
-       const texto = fs.readFileSync('Candidaturas.json', 'utf-8');
+    try { 
+    
+       const texto = await fs.readFile('Candidaturas.json', 'utf-8');
         return  JSON.parse(texto)
-    }
-    else 
-        {
-            return candidaturas
-        }
+   
 }
 catch (error) {console.error(`Erro ${error.message} ao carregar o arquivo de candidaturas`)
 return candidaturas}
 }  
 
-function SalvarCandidaturas(Candidaturas) 
+async function SalvarCandidaturas(Candidaturas) 
 {
 let texto = JSON.stringify(Candidaturas, null, 2);
-fs.writeFileSync('Candidaturas.json', texto);
+await fs.writeFile('Candidaturas.json', texto);
 
 }
 

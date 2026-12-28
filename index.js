@@ -1,6 +1,9 @@
 const {AdicionarCandidaturas, AvaliaCandidatura, ListarCandidaturas, SalvarCandidaturas, CarregarCandidaturas} = require('./Candidaturas')
 
-let Candidaturas = CarregarCandidaturas()
+
+async function main () {
+
+let Candidaturas = await CarregarCandidaturas()
 const comando = process.argv[2];
 
 switch (comando) {
@@ -21,7 +24,7 @@ switch (comando) {
         Vaga: vaga,
         Status: status
       });
-      SalvarCandidaturas(Candidaturas);
+      await SalvarCandidaturas(Candidaturas);
       console.log(`Adicionado: Empresa ${empresa} - Vaga ${vaga} - Status ${status}`);
     }
     break;
@@ -42,3 +45,5 @@ switch (comando) {
     console.log("Comandos disponiveis: list, add, filter");
     break;
 }
+}
+main();
