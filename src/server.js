@@ -83,11 +83,31 @@ app.get('/candidaturas', async(req, res) =>
             const candidaturas = await CarregarCandidaturas()
             const {id} = req.query;
             const index = candidaturas.findIndex((c) => c.id === id)
-            if (index === -1) {res.status(404).json({mensagem: "Candidatura não encontrada!!!"})}
-            else {res.json({mensagem: "Candidatura encontrada!!!"})}
+            if (index === -1) {res.status(404).json({erro: "Candidatura não encontrada!!!"})}
+            else {res.json( candidaturas[index])}
             }
         catch (error)
             {
             res.status(500).json({erro: "Erro ao buscar candidatura!!!"})
             }
     })
+    app.patch('/candidaturas/:id', async (req, res) => 
+        {
+            try
+            {
+                const {id} = req.params
+                const {status} = req.body
+                const candidaturas = await CarregarCandidaturas()
+                const index = candidaturas.findIndex((c) => c.id === id)
+                if (index === -1) {res.status(404).json({erro: "Candidatura não encontrada"})}
+                else if(!status) {res.status(400).json({erro: "O novo status é obrigatorio"})}
+                else{candidaturas[index].status = status
+                    await SalvarCandidaturas(candidaturas)
+                    res.json(candidaturas[index])
+                }
+            }
+            catch (error) 
+            {
+                res.status(500).json({erro: "Erro ao alterar status"})
+            }
+        })
